@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}LeafLens — Plant disease detection{% endblock %}
+
+{% block body %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">AI plant care</span>
+      <h1>Know what's wrong<br>with your plant <span class="accent">in seconds.</span></h1>
+      <p class="lead">
+        Upload a photo of a leaf and LeafLens identifies the disease, explains it,
+        and hands you a clear treatment plan — powered by a trained vision model and AI guidance.
+      </p>
+      <div class="hero-actions">
+        <a href="{{ url_for('main.scan') }}" class="btn btn-primary btn-lg"><i class="fa-solid fa-camera"></i> Scan a leaf</a>
+        <a href="{{ url_for('main.about') }}" class="btn btn-ghost btn-lg">How it works</a>
+      </div>
+    </div>
+    <div class="hero-visual"><i class="fa-solid fa-seedling big-leaf"></i></div>
+  </div>
+</section>
+
+<section class="section-tight" style="background: var(--bg-alt); border-block: 1px solid var(--border);">
+  <div class="wrap">
+    <div class="stats" style="margin-top: 0;">
+      <div class="stat"><div class="num">39</div><div class="label">Conditions detected</div></div>
+      <div class="stat"><div class="num">14</div><div class="label">Plant species</div></div>
+      <div class="stat"><div class="num">AI</div><div class="label">Treatment advisor</div></div>
+      <div class="stat"><div class="num">Free</div><div class="label">For every grower</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="center" style="margin-bottom: 2.5rem;">
+      <span class="kicker">The flow</span>
+      <h2 style="font-size: 2rem;">Three steps, start to fix</h2>
+    </div>
+    <div class="steps">
+      <div class="step card">
+        <div class="step-icon"><i class="fa-solid fa-camera"></i></div>
+        <h3>Capture</h3>
+        <p>Drag in a photo or use your camera to snap the affected leaf. JPG, PNG, or WEBP.</p>
+      </div>
+      <div class="step card">
+        <div class="step-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        <h3>Diagnose</h3>
+        <p>A convolutional neural network names the disease and shows how confident it is.</p>
+      </div>
+      <div class="step card">
+        <div class="step-icon"><i class="fa-solid fa-leaf"></i></div>
+        <h3>Treat</h3>
+        <p>Get an AI treatment plan, product suggestions, and a chat to ask follow-up questions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background: var(--bg-alt); border-top: 1px solid var(--border);">
+  <div class="wrap center">
+    <span class="kicker">Coverage</span>
+    <h2 style="font-size: 2rem; margin-bottom: 1.5rem;">Plants LeafLens understands</h2>
+    <div class="plants">
+      {% for plant in plants %}
+      <span class="plant-chip"><span class="dot"><i class="fa-solid fa-seedling"></i></span>{{ plant }}</span>
+      {% endfor %}
+    </div>
+    <div style="margin-top: 2.5rem;">
+      <a href="{{ url_for('main.scan') }}" class="btn btn-clay btn-lg"><i class="fa-solid fa-arrow-right"></i> Try it now</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

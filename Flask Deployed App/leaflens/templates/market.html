@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Remedies — LeafLens{% endblock %}
+
+{% block body %}
+<section class="section">
+  <div class="wrap">
+    <div style="margin-bottom: 1.5rem;">
+      <span class="kicker">Shop</span>
+      <h1 style="font-size: 2.2rem;">Remedies &amp; supplements</h1>
+      <p class="muted">Fungicides, treatments, and fertilizers matched to each condition.</p>
+    </div>
+
+    <div class="filters">
+      <button class="btn btn-primary btn-sm filter" data-filter="all">All</button>
+      <button class="btn btn-ghost btn-sm filter" data-filter="diseased"><i class="fa-solid fa-triangle-exclamation" style="color: var(--clay);"></i> Treatments</button>
+      <button class="btn btn-ghost btn-sm filter" data-filter="healthy"><i class="fa-solid fa-circle-check" style="color: var(--green);"></i> Fertilizers</button>
+    </div>
+
+    <div class="grid-cards" id="grid">
+      {% for item in supplements %}
+      <div class="card product item" data-type="{{ 'healthy' if item.is_healthy else 'diseased' }}">
+        <div class="thumb">
+          <img src="{{ item.image_url }}" alt="{{ item.name }}" onerror="this.style.display='none'">
+        </div>
+        <span class="badge {{ 'badge-healthy' if item.is_healthy else 'badge-diseased' }}">{{ 'Fertilizer' if item.is_healthy else 'Treatment' }}</span>
+        <p class="for">For: <strong>{{ item.disease }}</strong></p>
+        <p class="name">{{ item.name }}</p>
+        <a href="{{ item.buy_link }}" target="_blank" class="btn btn-primary btn-sm btn-block"><i class="fa-solid fa-cart-shopping"></i> View product</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  var buttons = document.querySelectorAll('.filter');
+  var items = document.querySelectorAll('.item');
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var f = btn.getAttribute('data-filter');
+      buttons.forEach(function (b) { b.classList.remove('btn-primary'); b.classList.add('btn-ghost'); });
+      btn.classList.add('btn-primary'); btn.classList.remove('btn-ghost');
+      items.forEach(function (it) {
+        it.style.display = (f === 'all' || it.getAttribute('data-type') === f) ? '' : 'none';
+      });
+    });
+  });
+})();
+</script>
+{% endblock %}

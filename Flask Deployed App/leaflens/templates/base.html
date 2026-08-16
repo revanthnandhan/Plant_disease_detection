@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}LeafLens{% endblock %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/leaflens.css') }}">
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="{{ url_for('main.home') }}">
+        <span class="leaf"><i class="fa-solid fa-leaf"></i></span> LeafLens
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="{{ url_for('main.home') }}" data-route="main.home">Home</a></li>
+        <li><a href="{{ url_for('main.scan') }}" data-route="main.scan">Scan</a></li>
+        <li><a href="{{ url_for('main.market') }}" data-route="main.market">Remedies</a></li>
+        <li><a href="{{ url_for('main.about') }}" data-route="main.about">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    {% block body %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="brand"><span class="leaf"><i class="fa-solid fa-leaf"></i></span> LeafLens</div>
+          <p style="max-width: 22rem; margin-top: 0.6rem; font-size: 0.9rem;">
+            Snap a leaf, know the diagnosis. Plant disease detection and treatment guidance for every grower.
+          </p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="{{ url_for('main.home') }}">Home</a></li>
+          <li><a href="{{ url_for('main.scan') }}">Scan</a></li>
+          <li><a href="{{ url_for('main.market') }}">Remedies</a></li>
+          <li><a href="{{ url_for('main.about') }}">About</a></li>
+        </ul>
+      </div>
+      <hr>
+      <p class="copy">&copy; 2026 LeafLens &middot; Built by Revanth Nandhan</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    document.getElementById('navToggle').addEventListener('click', function () {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+    // Highlight active link
+    (function () {
+      var active = "{{ request.endpoint }}";
+      document.querySelectorAll('.nav-links a').forEach(function (a) {
+        if (a.getAttribute('data-route') === active) a.classList.add('active');
+      });
+    })();
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

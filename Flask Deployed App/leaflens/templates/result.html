@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% block title %}{{ disease.name }} — LeafLens{% endblock %}
+
+{% block body %}
+<section class="section">
+  <div class="wrap">
+
+    <div class="result-head">
+      <div>
+        {% if prediction.is_background %}
+        <span class="badge badge-diseased"><i class="fa-solid fa-image"></i> No leaf detected</span>
+        {% elif disease.is_healthy %}
+        <span class="badge badge-healthy"><i class="fa-solid fa-circle-check"></i> Healthy</span>
+        {% else %}
+        <span class="badge badge-diseased"><i class="fa-solid fa-triangle-exclamation"></i> Disease detected</span>
+        {% endif %}
+        <h1 style="margin-top: 0.6rem;">{{ disease.name }}</h1>
+      </div>
+      <a href="{{ url_for('main.scan') }}" class="btn btn-ghost"><i class="fa-solid fa-rotate-right"></i> Scan another</a>
+    </div>
+
+    <!-- Diagnosis + confidence -->
+    <div class="card" style="margin-bottom: 1.25rem;">
+      <div class="diag">
+        <img src="{{ uploaded_image }}" alt="uploaded leaf">
+        <div>
+          <p class="muted" style="font-size: 0.85rem; margin-bottom: 0.3rem;">Model confidence</p>
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <div class="meter {{ 'healthy' if disease.is_healthy else 'diseased' }}" style="flex: 1;">
+              <span data-target="{{ prediction.confidence }}"></span>
+            </div>
+            <strong style="font-size: 1.3rem; min-width: 60px;">{{ prediction.confidence }}%</strong>
+          </div>
+
+          {% if alternatives | length > 1 %}
+          <p class="muted" style="font-size: 0.8rem; margin-top: 1rem; margin-bottom: 0.2rem;">Other possibilities</p>
+          {% for alt in alternatives %}
+            {% if not loop.first %}
+            <div class="alt-row">
+              <span style="flex: 0 0 auto; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ alt.name }}</span>
+              <span class="bar"><span style="width: {{ alt.confidence }}%;"></span></span>
+              <span>{{ alt.confidence }}%</span>
+            </div>
+            {% endif %}
+          {% endfor %}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    {% if not prediction.is_background %}
+    <!-- Description + prevention -->
+    <div class="two-col" style="margin-bottom: 1.25rem;">
+      <div class="card">
+        <h3 style="font-size: 1.2rem; margin-bottom: 0.7rem;">
+          <i class="fa-solid fa-circle-info" style="color: var(--green);"></i>
+          {{ 'Why it stays healthy' if disease.is_healthy else 'About this disease' }}
+        </h3>
+        <p class="muted" style="font-size: 0.95rem;">{{ disease.description }}</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size: 1.2rem; margin-bottom: 0.7rem;">
+          <i class="fa-solid fa-shield-halved" style="color: var(--green);"></i>
+          {{ 'Keep it thriving' if disease.is_healthy else 'Prevention steps' }}
+        </h3>
+        <p class="muted" style="font-size: 0.95rem;">{{ disease.prevention }}</p>
+      </div>
+    </div>
+
+    <!-- Supplement -->
+    {% if supplement %}
+    <div class="card" style="margin-bottom: 1.25rem;">
+      <div class="diag" style="grid-template-columns: 140px 1fr;">
+        <div class="thumb" style="background: var(--bg); border-radius: var(--radius-sm); aspect-ratio: 1; display: grid; place-items: center; overflow: hidden;">
+          <img src="{{ supplement.image_url }}" alt="{{ supplement.name }}" style="max-width: 100%; max-height: 100%; object-fit: contain; padding: 0.5rem;" onerror="this.style.display='none'">
+        </div>
+        <div>
+          <span class="badge {{ 'badge-healthy' if disease.is_healthy else 'badge-diseased' }}">{{ 'Fertilizer' if disease.is_healthy else 'Recommended remedy' }}</span>
+          <h3 style="font-size: 1.2rem; margin: 0.6rem 0 0.3rem;">{{ supplement.name }}</h3>
+          <a href="{{ supplement.buy_link }}" target="_blank" class="btn btn-primary btn-sm" style="margin-top: 0.6rem;"><i class="fa-solid fa-cart-shopping"></i> View product</a>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- AI advisory -->
+    {% if advisory %}
+    <h2 style="font-size: 1.5rem; margin: 2rem 0 1rem;"><i class="fa-solid fa-stethoscope" style="color: var(--clay);"></i> AI treatment advisory</h2>
+    <div class="advisory-grid" id="advisoryGrid"></div>
+    <script id="advisoryData" type="application/json">{{ advisory | tojson }}</script>
+    {% elif advisory_error %}
+    <div class="alert" style="margin-top: 1.5rem;"><i class="fa-solid fa-circle-exclamation"></i> {{ advisory_error }}</div>
+    {% endif %}
+
+    <!-- Chat -->
+    <div class="card" style="margin-top: 1.5rem;">
+      <h3 style="font-size: 1.2rem; margin-bottom: 0.3rem;"><i class="fa-solid fa-comments" style="color: var(--green);"></i> Ask the advisor</h3>
+      <p class="muted" style="font-size: 0.9rem; margin-bottom: 1rem;">Follow-up questions about <strong>{{ disease.name }}</strong> — treatment, care, anything.</p>
+      <div class="chat-log" id="chatLog">
+        <div class="chat-empty" id="chatEmpty">
+          <i class="fa-solid fa-seedling" style="font-size: 1.6rem; display: block; margin-bottom: 0.5rem; color: var(--green);"></i>
+          Start the conversation below.
+        </div>
+      </div>
+      <div class="chat-form">
+        <input type="text" id="chatInput" placeholder="e.g. How often should I spray?">
+        <button class="btn btn-primary" id="chatSend"><i class="fa-solid fa-paper-plane"></i></button>
+      </div>
+      <div class="chat-error" id="chatError"></div>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/result.js') }}"></script>
+{% endblock %}

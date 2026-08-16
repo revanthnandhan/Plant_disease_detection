@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Scan a leaf — LeafLens{% endblock %}
+
+{% block body %}
+<section class="section">
+  <div class="wrap scan-wrap">
+    <div class="center" style="margin-bottom: 2rem;">
+      <span class="kicker">Diagnosis</span>
+      <h1 style="font-size: 2.2rem;">Scan a leaf</h1>
+      <p class="muted">Upload a clear photo of a single affected leaf for the best result.</p>
+    </div>
+
+    {% if error %}<div class="alert"><i class="fa-solid fa-circle-exclamation"></i> {{ error }}</div>{% endif %}
+
+    <div class="card">
+      <form action="{{ url_for('main.diagnose') }}" method="POST" enctype="multipart/form-data" id="scanForm">
+        <input type="file" id="fileInput" name="image" accept="image/*" hidden>
+
+        <div class="dropzone" id="dropzone">
+          <div id="placeholder">
+            <div class="cloud"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+            <p style="font-weight: 600;">Drag &amp; drop a leaf image here</p>
+            <p class="muted" style="font-size: 0.9rem;">— or —</p>
+            <div class="pick-row">
+              <button type="button" class="btn btn-primary" id="browseBtn"><i class="fa-solid fa-folder-open"></i> Browse</button>
+              <button type="button" class="btn btn-ghost" id="cameraBtn"><i class="fa-solid fa-camera"></i> Camera</button>
+            </div>
+          </div>
+
+          <div class="preview" id="preview">
+            <img id="previewImg" alt="preview">
+            <p class="muted" id="fileMeta" style="font-size: 0.85rem; margin-top: 0.6rem;"></p>
+            <button type="button" class="btn btn-ghost btn-sm" id="clearBtn" style="margin-top: 0.5rem;"><i class="fa-solid fa-xmark"></i> Remove</button>
+          </div>
+        </div>
+
+        <div class="camera-box" id="cameraBox">
+          <video id="video" autoplay playsinline></video>
+          <div class="pick-row" style="margin-top: 0.8rem;">
+            <button type="button" class="btn btn-primary" id="captureBtn"><i class="fa-solid fa-circle-dot"></i> Capture</button>
+            <button type="button" class="btn btn-ghost" id="cameraCloseBtn">Cancel</button>
+          </div>
+        </div>
+
+        <div class="center" style="margin-top: 1.5rem;">
+          <button type="submit" class="btn btn-clay btn-lg" id="submitBtn" disabled>
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Analyse leaf
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="overlay" id="overlay">
+  <div class="spinner"></div>
+  <p style="font-weight: 600; font-size: 1.1rem;">Analysing your leaf…</p>
+  <p style="opacity: 0.7; font-size: 0.9rem;">This takes just a moment.</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/scan.js') }}"></script>
+{% endblock %}

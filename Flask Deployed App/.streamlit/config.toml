@@ -1,0 +1,9 @@
+# Disable the file watcher: it can crash when it tries to introspect torch's
+# internal C++ classes (a known Streamlit + PyTorch issue on Windows).
+[server]
+fileWatcherType = "none"
+
+[theme]
+primaryColor = "#4a7c3f"
+backgroundColor = "#fbfaf5"
+secondaryBackgroundColor = "#f1f4ec"

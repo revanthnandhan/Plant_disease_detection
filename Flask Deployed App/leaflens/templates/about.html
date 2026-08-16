@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}About — LeafLens{% endblock %}
+
+{% block body %}
+<section class="section">
+  <div class="wrap prose">
+    <div class="center" style="margin-bottom: 2rem;">
+      <span class="kicker">About the project</span>
+      <h1 style="font-size: 2.4rem;">LeafLens</h1>
+    </div>
+
+    <p>
+      LeafLens is a plant disease detection tool I built to make crop diagnosis fast and
+      approachable. Point your camera at a struggling leaf, and within seconds you get a
+      diagnosis, a plain-language explanation, and a concrete plan to act on.
+    </p>
+    <p>
+      Under the hood, a convolutional neural network trained on tens of thousands of leaf
+      images classifies the photo across 39 conditions spanning 14 crops. A retrieval-augmented
+      AI advisor then turns that diagnosis into practical, season-aware guidance — and stays
+      around to answer your follow-up questions.
+    </p>
+
+    <h2 style="font-size: 1.5rem; margin-top: 2.5rem;">What's inside</h2>
+    <ul class="feature-list">
+      <li><span class="tick"><i class="fa-solid fa-circle-check"></i></span> A custom CNN image classifier with confidence scoring and alternative diagnoses.</li>
+      <li><span class="tick"><i class="fa-solid fa-circle-check"></i></span> An AI treatment advisor backed by a curated disease knowledge base.</li>
+      <li><span class="tick"><i class="fa-solid fa-circle-check"></i></span> A live chat to dig deeper into any diagnosis.</li>
+      <li><span class="tick"><i class="fa-solid fa-circle-check"></i></span> Matched remedy and fertilizer recommendations with buy links.</li>
+    </ul>
+
+    <h2 style="font-size: 1.5rem; margin-top: 2.5rem;">The tech</h2>
+    <p>
+      Built with Flask and PyTorch, with the AI advisory layer powered by Google Gemini and a
+      FAISS vector index for retrieval. The interface is hand-built — no UI framework — to keep
+      it light and fast.
+    </p>
+
+    <div class="center" style="margin-top: 2.5rem;">
+      <a href="{{ url_for('main.scan') }}" class="btn btn-clay btn-lg"><i class="fa-solid fa-camera"></i> Try a scan</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

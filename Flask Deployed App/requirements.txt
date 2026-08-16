@@ -1,0 +1,19 @@
+Flask==2.3.3
+Werkzeug==2.3.7
+numpy==1.24.4
+pandas==2.0.3
+Pillow==10.0.0
+python-dotenv==1.0.0
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.1.0+cpu
+torchvision==0.16.0+cpu
+google-generativeai==0.7.2
+faiss-cpu==1.8.0
+gunicorn==21.2.0
+
+# --- Agent layer (agent.py / agent_app.py) ---
+openai==1.109.1
+streamlit==1.39.0
+azure-ai-projects==1.0.0b7
+azure-identity==1.17.1
+requests==2.32.3
